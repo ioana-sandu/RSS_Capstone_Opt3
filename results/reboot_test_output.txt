@@ -1,0 +1,40 @@
+Reboot test  device=sensor-A  gateway=10.0.0.2:56830  start=2026-12-13T11:36:45Z
+
+Phase A - naive sensor: counter in RAM, epoch fixed at 0
+ boot 1:
+  [PASS] boot1 epoch=0 seq=1                          expected=accepted      got=accepted      
+  [PASS] boot1 epoch=0 seq=2                          expected=accepted      got=accepted      
+  [PASS] boot1 epoch=0 seq=3                          expected=accepted      got=accepted      
+  [PASS] boot1 epoch=0 seq=4                          expected=accepted      got=accepted      
+  [PASS] boot1 epoch=0 seq=5                          expected=accepted      got=accepted      
+ reboot -> counter restarts at 1:
+  [PASS] boot2 epoch=0 seq=1                          expected=old_seq       got=old_seq       seq 1 < last accepted 5 in epoch 0
+  [PASS] boot2 epoch=0 seq=2                          expected=old_seq       got=old_seq       seq 2 < last accepted 5 in epoch 0
+  [PASS] boot2 epoch=0 seq=3                          expected=old_seq       got=old_seq       seq 3 < last accepted 5 in epoch 0
+  [PASS] boot2 epoch=0 seq=4                          expected=old_seq       got=old_seq       seq 4 < last accepted 5 in epoch 0
+  [PASS] boot2 epoch=0 seq=5                          expected=replayed_seq  got=replayed_seq  seq 5 already accepted in epoch 0
+  [PASS] boot2 epoch=0 seq=6                          expected=accepted      got=accepted      
+ => 5 genuine readings dropped after the reboot until the counter passed the old value
+
+Phase B - sensor persists its boot counter (epoch) and fsyncs it at boot
+ boot (epoch file -> 1):
+  [PASS] epoch=1 seq=1                                expected=accepted      got=accepted      
+  [PASS] epoch=1 seq=2                                expected=accepted      got=accepted      
+  [PASS] epoch=1 seq=3                                expected=accepted      got=accepted      
+  [PASS] epoch=1 seq=4                                expected=accepted      got=accepted      
+  [PASS] epoch=1 seq=5                                expected=accepted      got=accepted      
+ reboot (epoch file -> 2), counter restarts at 1:
+  [PASS] epoch=2 seq=1                                expected=accepted      got=accepted      
+  [PASS] epoch=2 seq=2                                expected=accepted      got=accepted      
+  [PASS] epoch=2 seq=3                                expected=accepted      got=accepted      
+
+Phase C - attacks across the reboot
+  [PASS] replay captured epoch=1 seq=3                expected=old_epoch     got=old_epoch     epoch 1 < last accepted epoch 2
+  [PASS] captured msg with epoch changed to 12        expected=bad_tag       got=bad_tag       HMAC mismatch (altered message or wrong key)
+  [PASS] duplicate epoch=2 seq=3                      expected=replayed_seq  got=replayed_seq  seq 3 already accepted in epoch 2
+
+Phase D - epoch file lost (flash wiped); counter state is gone
+  [PASS] epoch=1 seq=1 after wipe                     expected=old_epoch     got=old_epoch     epoch 1 < last accepted epoch 2
+ => the gateway refuses the device until it is re-enrolled (new key or reset of its gateway state)
+
+Summary: 23/23 verdicts as expected

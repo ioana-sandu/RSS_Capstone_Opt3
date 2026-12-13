@@ -1,0 +1,16 @@
+GATEWAY READY on 10.0.0.2:56830 mode=hmac enrolled=['sensor-A', 'sensor-B'] window=30000ms
+{"application_anomaly": false, "bytes": 162, "device": "sensor-A", "done_ns": 1797161805568295353, "epoch": 0, "hmac_ns": 108631, "mode": "hmac", "recv_ns": 1797161805568099518, "sent_at": 1797161805.558, "seq": 1, "src_ip": "10.0.0.1", "temp_c": 23.0, "ts": 1797161805.568, "verify_ns": 190002}
+{"application_anomaly": false, "bytes": 162, "device": "sensor-A", "done_ns": 1797161805611552809, "epoch": 0, "hmac_ns": 58466, "mode": "hmac", "recv_ns": 1797161805611441555, "sent_at": 1797161805.609, "seq": 2, "src_ip": "10.0.0.1", "temp_c": 23.0, "ts": 1797161805.612, "verify_ns": 108964}
+{"application_anomaly": false, "bytes": 161, "device": "sensor-A", "done_ns": 1797161805661970904, "epoch": 0, "hmac_ns": 57631, "mode": "hmac", "recv_ns": 1797161805661858488, "sent_at": 1797161805.66, "seq": 3, "src_ip": "10.0.0.1", "temp_c": 23.0, "ts": 1797161805.662, "verify_ns": 110031}
+{"application_anomaly": false, "bytes": 162, "device": "sensor-A", "done_ns": 1797161805717569363, "epoch": 0, "hmac_ns": 183886, "mode": "hmac", "recv_ns": 1797161805717326197, "sent_at": 1797161805.713, "seq": 4, "src_ip": "10.0.0.1", "temp_c": 23.0, "ts": 1797161805.718, "verify_ns": 240252}
+{"application_anomaly": false, "bytes": 162, "device": "sensor-A", "done_ns": 1797161805768991814, "epoch": 0, "hmac_ns": 135640, "mode": "hmac", "recv_ns": 1797161805768809526, "sent_at": 1797161805.765, "seq": 5, "src_ip": "10.0.0.1", "temp_c": 23.0, "ts": 1797161805.769, "verify_ns": 180185}
+REJECT 10.0.0.1 device=sensor-A seq=1 reason=old_seq: seq 1 < last accepted 5 in epoch 0
+REJECT 10.0.0.1 device=sensor-A seq=2 reason=old_seq: seq 2 < last accepted 5 in epoch 0
+REJECT 10.0.0.1 device=sensor-A seq=3 reason=old_seq: seq 3 < last accepted 5 in epoch 0
+REJECT 10.0.0.1 device=sensor-A seq=4 reason=old_seq: seq 4 < last accepted 5 in epoch 0
+REJECT 10.0.0.1 device=sensor-A seq=5 reason=replayed_seq: seq 5 already accepted in epoch 0
+REJECT 10.0.0.1 device=sensor-A seq=3 reason=old_epoch: epoch 1 < last accepted epoch 2
+REJECT 10.0.0.1 device=sensor-A seq=3 reason=bad_tag: HMAC mismatch (altered message or wrong key)
+REJECT 10.0.0.1 device=sensor-A seq=3 reason=replayed_seq: seq 3 already accepted in epoch 2
+REJECT 10.0.0.1 device=sensor-A seq=1 reason=old_epoch: epoch 1 < last accepted epoch 2
+GATEWAY STOPPED accepted=14 rejected=9

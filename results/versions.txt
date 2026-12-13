@@ -1,0 +1,10 @@
+== Ubuntu ==
+Description:	Ubuntu 26.04.1 LTS
+== Python ==
+Python 3.14.4
+== Mininet ==
+2.3.1b4
+== Suricata ==
+This is Suricata version 8.0.3 RELEASE
+== OVS ==
+ovs-vsctl (Open vSwitch) 3.7.1

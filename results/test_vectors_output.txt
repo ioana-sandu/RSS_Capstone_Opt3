@@ -1,0 +1,10 @@
+[PASS] valid sensor-A seq=1               expected=accepted         got=accepted         
+[PASS] valid sensor-B seq=1               expected=accepted         got=accepted         
+[PASS] 1 changed reading (22.0 -> 99.0)   expected=bad_tag          got=bad_tag          HMAC mismatch (altered message or wrong key)
+[PASS] 2 wrong key                        expected=bad_tag          got=bad_tag          HMAC mismatch (altered message or wrong key)
+[PASS] 3 missing tag                      expected=missing_tag      got=missing_tag      no tag field
+[PASS] 4 repeated message (seq=1 again)   expected=replayed_seq     got=replayed_seq     seq 1 already accepted in epoch 1
+[PASS] 5 stale (signed 120 s ago)         expected=stale_timestamp  got=stale_timestamp  age 120003 ms > window 30000 ms
+[PASS] valid sensor-A seq=2               expected=accepted         got=accepted         
+[PASS] valid sensor-B seq=2               expected=accepted         got=accepted         
+Summary: 9/9 verdicts as expected

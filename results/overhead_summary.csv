@@ -1,0 +1,11 @@
+metric,unit,no_auth,hmac,diff,diff_pct,source_no_auth,source_hmac
+Payload bytes per message (median),B,77.0,164.0,87.0,112.98701298701299,logs/plain/iot-gateway.jsonl,logs/hmac/iot-gateway.jsonl
+Gateway check time per message (median),µs,38.513999999999996,128.3385,89.82450000000001,233.2255803084593,logs/plain/iot-gateway.jsonl,logs/hmac/iot-gateway.jsonl
+Gateway check time per message (mean),µs,45.445145,153.8118665,108.36672150000001,238.45610240653872,logs/plain/iot-gateway.jsonl,logs/hmac/iot-gateway.jsonl
+Gateway check time per message (p95),µs,77.55244999999995,394.34554999999995,316.7931,408.48883562028044,logs/plain/iot-gateway.jsonl,logs/hmac/iot-gateway.jsonl
+Gateway check time per message (p99),µs,274.97053,582.5625899999998,307.5920599999998,111.86364589688931,logs/plain/iot-gateway.jsonl,logs/hmac/iot-gateway.jsonl
+of which HMAC + compare_digest (median),µs,0.0,63.3305,63.3305,nan,logs/plain/iot-gateway.jsonl,logs/hmac/iot-gateway.jsonl
+End-to-end latency (median),ms,4.892689000000001,5.1421385,0.249449499999999,5.098413162986631,"logs/plain/iot-gateway.jsonl + logs/plain/send_sensor-A.csv, logs/plain/send_sensor-B.csv","logs/hmac/iot-gateway.jsonl + logs/hmac/send_sensor-A.csv, logs/hmac/send_sensor-B.csv"
+End-to-end latency (mean),ms,6.502472969,5.9079401344999996,-0.5945328345000007,-9.143180407429398,"logs/plain/iot-gateway.jsonl + logs/plain/send_sensor-A.csv, logs/plain/send_sensor-B.csv","logs/hmac/iot-gateway.jsonl + logs/hmac/send_sensor-A.csv, logs/hmac/send_sensor-B.csv"
+End-to-end latency (p95),ms,16.194475150000002,11.691215549999997,-4.503259600000005,-27.80738219849011,"logs/plain/iot-gateway.jsonl + logs/plain/send_sensor-A.csv, logs/plain/send_sensor-B.csv","logs/hmac/iot-gateway.jsonl + logs/hmac/send_sensor-A.csv, logs/hmac/send_sensor-B.csv"
+End-to-end latency (p99),ms,44.98553945,24.85740246,-20.128136989999998,-44.74357145893912,"logs/plain/iot-gateway.jsonl + logs/plain/send_sensor-A.csv, logs/plain/send_sensor-B.csv","logs/hmac/iot-gateway.jsonl + logs/hmac/send_sensor-A.csv, logs/hmac/send_sensor-B.csv"

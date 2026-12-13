@@ -1,0 +1,24 @@
+phase,case,expected,observed,result
+A,boot1 epoch=0 seq=1,accepted,accepted,PASS
+A,boot1 epoch=0 seq=2,accepted,accepted,PASS
+A,boot1 epoch=0 seq=3,accepted,accepted,PASS
+A,boot1 epoch=0 seq=4,accepted,accepted,PASS
+A,boot1 epoch=0 seq=5,accepted,accepted,PASS
+A,boot2 epoch=0 seq=1,old_seq,old_seq,PASS
+A,boot2 epoch=0 seq=2,old_seq,old_seq,PASS
+A,boot2 epoch=0 seq=3,old_seq,old_seq,PASS
+A,boot2 epoch=0 seq=4,old_seq,old_seq,PASS
+A,boot2 epoch=0 seq=5,replayed_seq,replayed_seq,PASS
+A,boot2 epoch=0 seq=6,accepted,accepted,PASS
+B,epoch=1 seq=1,accepted,accepted,PASS
+B,epoch=1 seq=2,accepted,accepted,PASS
+B,epoch=1 seq=3,accepted,accepted,PASS
+B,epoch=1 seq=4,accepted,accepted,PASS
+B,epoch=1 seq=5,accepted,accepted,PASS
+B,epoch=2 seq=1,accepted,accepted,PASS
+B,epoch=2 seq=2,accepted,accepted,PASS
+B,epoch=2 seq=3,accepted,accepted,PASS
+C,replay captured epoch=1 seq=3,old_epoch,old_epoch,PASS
+C,captured msg with epoch changed to 12,bad_tag,bad_tag,PASS
+C,duplicate epoch=2 seq=3,replayed_seq,replayed_seq,PASS
+D,epoch=1 seq=1 after wipe,old_epoch,old_epoch,PASS

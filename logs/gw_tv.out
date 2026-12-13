@@ -1,0 +1,9 @@
+GATEWAY READY on 10.0.0.2:56830 mode=hmac enrolled=['sensor-A', 'sensor-B'] window=30000ms
+{"application_anomaly": false, "bytes": 162, "device": "sensor-A", "done_ns": 1797161979976560542, "epoch": 1, "hmac_ns": 213415, "mode": "hmac", "recv_ns": 1797161979976254369, "sent_at": 1797161979.965, "seq": 1, "src_ip": "10.0.0.1", "temp_c": 22.0, "ts": 1797161979.977, "verify_ns": 301227}
+{"application_anomaly": false, "bytes": 162, "device": "sensor-B", "done_ns": 1797161980018462324, "epoch": 1, "hmac_ns": 58171, "mode": "hmac", "recv_ns": 1797161980018350873, "sent_at": 1797161980.016, "seq": 1, "src_ip": "10.0.0.1", "temp_c": 24.0, "ts": 1797161980.018, "verify_ns": 109264}
+REJECT 10.0.0.1 device=sensor-A seq=2 reason=bad_tag: HMAC mismatch (altered message or wrong key)
+REJECT 10.0.0.1 device=sensor-A seq=2 reason=bad_tag: HMAC mismatch (altered message or wrong key)
+REJECT 10.0.0.1 device=sensor-A seq=2 reason=missing_tag: no tag field
+REJECT 10.0.0.1 device=sensor-A seq=1 reason=replayed_seq: seq 1 already accepted in epoch 1
+REJECT 10.0.0.1 device=sensor-A seq=2 reason=stale_timestamp: age 120003 ms > window 30000 ms
+GATEWAY STOPPED accepted=4 rejected=5
